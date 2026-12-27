@@ -1,0 +1,10 @@
+eel
+gevent
+pyautogui
+pyaudio
+numpy
+pyperclip
+faster-whisper
+huggingface-hub
+--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+llama-cpp-python

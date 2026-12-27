@@ -1,0 +1,94 @@
+# --- WINDOWS SETTINGS ---
+open system = ms-settings:display
+open display = ms-settings:display
+open sound = ms-settings:sound
+open notifications = ms-settings:notifications
+open power = ms-settings:powersleep
+open devices = ms-settings:bluetooth
+open bluetooth = ms-settings:bluetooth
+open printers = ms-settings:printers
+open mouse settings = ms-settings:mousetouchpad
+open mobile devices = ms-settings:mobile-devices
+open phone link = ms-settings:mobile-devices
+open mobile = ms-settings:mobile-devices
+open network = ms-settings:network
+open internet = ms-settings:network
+open wifi = ms-settings:network-wifi
+open vpn = ms-settings:network-vpn
+open airplane mode = ms-settings:network-airplanemode
+open personalization = ms-settings:personalization
+open background = ms-settings:personalization-background
+open colors = ms-settings:colors
+open lock screen = ms-settings:lockscreen
+open apps = ms-settings:appsfeatures
+uninstall apps = ms-settings:appsfeatures
+open default apps = ms-settings:defaultapps
+open accounts = ms-settings:yourinfo
+open email = ms-settings:emailandaccounts
+open sync = ms-settings:sync
+open time = ms-settings:dateandtime
+open language = ms-settings:regionlanguage
+open speech = ms-settings:speech
+open date = ms-settings:dateandtime
+open gaming = ms-settings:gaming-gamebar
+open game bar = ms-settings:gaming-gamebar
+open game mode = ms-settings:gaming-gamemode
+open ease of access = ms-settings:easeofaccess-display
+open narrator = ms-settings:easeofaccess-narrator
+open magnifier = ms-settings:easeofaccess-magnifier
+open high contrast = ms-settings:easeofaccess-highcontrast
+open search settings = ms-settings:search
+find my files = ms-settings:search
+open privacy = ms-settings:privacy
+open location = ms-settings:privacy-location
+open camera settings = ms-settings:privacy-webcam
+open mic settings = ms-settings:privacy-microphone
+open update = ms-settings:windowsupdate
+open security = ms-settings:windowsupdate
+open windows update = ms-settings:windowsupdate
+open recovery = ms-settings:recovery
+open backup = ms-settings:backup
+
+# --- SYSTEM APPS ---
+open chrome = chrome
+open wps = wps
+open youtube = https://www.youtube.com
+open google = https://www.google.com
+open notepad = notepad
+open calculator = calc
+open file explorer = explorer
+open my computer = explor
+open settings = ms-settings:
+open task manager = taskmgr
+open VSCode =vscode
+
+# --- SHORTCUTS ---
+minimize = shortcut:win+d
+maximize = shortcut:win+up
+close window = shortcut:alt+f4
+switch tab = shortcut:ctrl+tab
+switch window = shortcut:alt+tab
+take screenshot = shortcut:win+prtsc
+screenshot = shortcut:win+prtsc
+show desktop = shortcut:win+d
+
+# --- EDITING ---
+select all = shortcut:ctrl+a
+copy = shortcut:ctrl+c
+paste = shortcut:ctrl+v
+undo = shortcut:ctrl+z
+enter = key:enter
+press enter = key:enter
+backspace = key:backspace
+delete text = key:backspace
+
+# --- MEDIA CONTROLS ---
+volume up = key:volumeup
+volume down = key:volumedown
+mute = key:volumemute
+unmute = key:volumemute
+refresh = shortcut:ctrl+r
+new tab = shortcut:ctrl+t
+close tab = shortcut:ctrl+w
+scroll up = scroll:300
+scroll down = scroll:-300

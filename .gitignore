@@ -1,0 +1,24 @@
+# Cache files
+app_index_cache.json
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual Environments
+venv/
+env/
+ENV/
+
+# OS and Editor
+.vscode/
+*.swp
+*.swo
+*~
+Thumbs.db
+Desktop.ini
+
+# Audio recordings / temporary files
+temp.wav
+test_output.txt
+model_test_results.csv

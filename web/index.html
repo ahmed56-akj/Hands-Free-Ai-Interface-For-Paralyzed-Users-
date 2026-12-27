@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SecureGaze AI - Desktop App</title>
+    <script type="text/javascript" src="/eel.js"></script>
+    
+    <!-- MediaPipe is loaded from the local "mediapipe" folder, so this works offline -->
+    <script src="mediapipe/face_mesh.js"></script>
+
+    <style>
+#secure-gaze-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #10141d 0%, #07090e 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000; /* Sab se upar rahega */
+    transition: opacity 0.6s ease;
+    font-family: 'Consolas', monospace;
+}
+
+.sga-loader-box {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sga-hud-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 3px dashed rgba(0, 255, 242, 0.2);
+    border-top: 3px solid #00fff2;
+    border-bottom: 3px solid #00fff2;
+    border-radius: 50%;
+    animation: sgaRotate 2s linear infinite;
+    box-shadow: 0 0 15px rgba(0, 255, 242, 0.3);
+}
+
+.sga-core-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #00fff2;
+    text-shadow: 0 0 10px #00fff2;
+    animation: sgaPulse 1.5s infinite ease-in-out;
+}
+
+.sga-laser-line {
+    position: absolute;
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00fff2, transparent);
+    box-shadow: 0 0 8px #00fff2;
+    animation: sgaScan 2s infinite ease-in-out;
+}
+
+#sga-loader-status {
+    margin-top: 30px;
+    color: #a0aec0;
+    font-size: 0.95rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.sga-bar-bg {
+    margin-top: 15px;
+    width: 200px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.sga-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: #00fff2;
+    box-shadow: 0 0 10px #00fff2;
+    transition: width 0.4s ease-out;
+}
+
+/* Keyframes Animations */
+@keyframes sgaRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+@keyframes sgaScan {
+    0%, 100% { top: 15%; opacity: 0.3; }
+    50% { top: 85%; opacity: 1; }
+}
+@keyframes sgaPulse {
+    0%, 100% { opacity: 0.6; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.05); }
+}
+        body { background: #0f172a; color: white; font-family: 'Segoe UI', sans-serif; text-align: center; margin: 0; overflow: hidden; }
+        .container { padding: 20px; display: flex; flex-direction: column; align-items: center; height: 100vh; }
+        h2 { color: #38bdf8; margin-bottom: 10px; }
+        #video-container { 
+            position: relative; width: 380px; height: 280px; 
+            border-radius: 20px; border: 3px solid #1e293b; 
+            overflow: hidden; background: #000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+        .controls { margin: 20px 0; display: flex; align-items: center; gap: 15px; background: #1e293b; padding: 10px 25px; border-radius: 50px; }
+        .switch { position: relative; display: inline-block; width: 60px; height: 30px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #475569; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: #22c55e; }
+        input:checked + .slider:before { transform: translateX(30px); }
+        .status-box { width: 350px; padding: 15px; background: #020617; border-radius: 15px; border: 1px solid #1e293b; }
+        #log { color: #38bdf8; font-size: 14px; font-weight: bold; min-height: 20px; }
+        .hint { font-size: 11px; color: #64748b; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>SecureGaze AI</h2>
+        <div id="video-container">
+            <video id="input_video" playsinline></video>
+        </div>
+
+        <div class="controls">
+            <span>System Active</span>
+            <label class="switch">
+                <input type="checkbox" id="master-toggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="status-box">
+            <div id="log">Waiting for Start...</div>
+        </div>
+    </div>
+
+        <div id="secure-gaze-loader">
+        <div class="sga-loader-box">
+            <div class="sga-hud-ring"></div>
+            <div class="sga-laser-line"></div>
+            <div class="sga-core-text">SGA</div>
+        </div>
+        <div id="sga-loader-status">Secure Gaze AI...</div>
+        <div class="sga-bar-bg">
+            <div id="sga-bar-fill" class="sga-bar-fill"></div>
+        </div>
+    </div>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+    const sgaLoader = document.getElementById('secure-gaze-loader');
+    const sgaBar = document.getElementById('sga-bar-fill');
+    const sgaText = document.getElementById('sga-loader-status');
+
+    // 1. Shuru mein animation show karein
+    sgaLoader.style.display = 'flex';
+
+    // Step 1: Loading Start (35%)
+    setTimeout(() => {
+        if(sgaBar) sgaBar.style.width = '35%';
+        if(sgaText) sgaText.innerText = "INITIALIZING CORE SYSTEM...";
+    }, 400);
+
+    // Step 2: Mid Loading (70%)
+    setTimeout(() => {
+        if(sgaBar) sgaBar.style.width = '70%';
+        if(sgaText) sgaText.innerText = "LOADING SECURE GAZE AI...";
+    }, 1200);
+
+    // Step 3: Complete (100%)
+    setTimeout(() => {
+        if(sgaBar) sgaBar.style.width = '100%';
+        if(sgaText) sgaText.innerText = "SYSTEM READY";
+
+        // Smoothly Hide Loading Layer
+        setTimeout(() => {
+            if(sgaLoader) {
+                sgaLoader.style.opacity = '0';
+                setTimeout(() => { 
+                    sgaLoader.style.display = 'none'; 
+                }, 600);
+            }
+        }, 600);
+
+    }, 2400);
+});
+</script>
+<script src="index.js"></script>
+</body>
+</html>
